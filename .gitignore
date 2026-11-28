@@ -1,0 +1,8 @@
+.build/
+.swiftpm/
+.DS_Store
+# Keep real documents out of the repo
+*.pdf
+*.png
+*.jpg
+*.heic

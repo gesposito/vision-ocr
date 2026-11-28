@@ -1,0 +1,22 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - run: swift --version
+      - run: swift build -c release
+      - run: swift test
+      - name: Smoke-test the CLI
+        run: |
+          .build/release/vision-ocr --version
+          .build/release/vision-ocr languages | grep -q en-US
